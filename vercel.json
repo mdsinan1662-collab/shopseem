@@ -1,0 +1,88 @@
+{
+  "framework": "nextjs",
+  "regions": ["sin1"],
+  "crons": [
+    {
+      "path": "/api/cron/smart-pricing",
+      "schedule": "0 */6 * * *",
+      "description": "Run smart pricing engine every 6 hours"
+    },
+    {
+      "path": "/api/cron/restock-notify",
+      "schedule": "*/30 * * * *",
+      "description": "Send restock alert emails every 30 minutes"
+    },
+    {
+      "path": "/api/cron/refresh-trending",
+      "schedule": "0 * * * *",
+      "description": "Refresh trending searches materialized view hourly"
+    },
+    {
+      "path": "/api/cron/cleanup-carts",
+      "schedule": "0 2 * * *",
+      "description": "Remove stale guest carts daily at 2am SGT"
+    }
+  ],
+  "functions": {
+    "src/app/api/payment/success/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/payment/ipn/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/orders/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/orders/[id]/route.ts": {
+      "maxDuration": 15
+    },
+    "src/app/api/invoices/[orderId]/route.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "src/app/api/admin/algolia/reindex/route.ts": {
+      "maxDuration": 300
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Credentials", "value": "true" },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,POST,PUT,PATCH,DELETE,OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization, X-Requested-With"
+        }
+      ]
+    },
+    {
+      "source": "/icons/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/shop",
+      "destination": "/products",
+      "permanent": true
+    }
+  ]
+}

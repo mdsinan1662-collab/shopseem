@@ -1,0 +1,99 @@
+# Supabase local development configuration
+# Documentation: https://supabase.com/docs/guides/cli/config
+# Run `supabase init` to create this file, then `supabase start` to launch local stack.
+
+[api]
+# Port for the local API gateway
+port = 54321
+# Schemas to expose via API
+schemas = ["public", "graphql_public"]
+# Extra schemas to search for functions
+extra_search_path = ["public", "extensions"]
+# Maximum rows returned per request (safety limit)
+max_rows = 1000
+
+[db]
+# Port for direct database connection
+port = 54322
+# Shadow database port (used for migrations)
+shadow_port = 54320
+# PostgreSQL major version (must match Supabase project)
+major_version = 15
+
+[db.pooler]
+# Connection pooling via PgBouncer (enable on Pro plan)
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[realtime]
+enabled = true
+# IP bind for realtime server
+ip_address = "0.0.0.0"
+
+[studio]
+# Supabase Studio UI
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1"
+
+[inbucket]
+# Local email testing (catches all outgoing emails in dev)
+enabled = true
+port = 54324
+# Access at: http://127.0.0.1:54324
+
+[storage]
+enabled = true
+# Max file size for uploads
+file_size_limit = "50MiB"
+# Buckets are created automatically via migration or dashboard
+
+[auth]
+enabled = true
+# Public URL of the app (used in confirmation emails)
+site_url = "http://127.0.0.1:3000"
+# Additional allowed redirect URLs
+additional_redirect_urls = [
+  "https://shopsee.me",
+  "https://shopsee.me/auth/callback",
+  "http://localhost:3000/auth/callback",
+]
+# JWT expiry in seconds (1 hour)
+jwt_expiry = 3600
+# Refresh token rotation (security best practice)
+enable_refresh_token_rotation = true
+# Reuse interval prevents token rotation on every request
+refresh_token_reuse_interval = 10
+# Allow new users to sign up
+enable_signup = true
+# Minimum password length
+minimum_password_length = 8
+
+[auth.email]
+# Allow email/password sign-up
+enable_signup = true
+# Require email confirmation before login
+double_confirm_changes = true
+enable_confirmations = true
+# Use inbucket for local email testing
+secure_password_change = true
+
+[auth.sms]
+# SMS OTP — not used (WhatsApp integration instead)
+enable_signup = false
+
+[auth.external.google]
+# Google OAuth — configure credentials in Supabase Dashboard
+enabled = true
+# These are loaded from environment, not hardcoded here
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+# Redirect URL must be registered in Google Cloud Console
+redirect_uri = "http://localhost:54321/auth/v1/callback"
+
+[analytics]
+# Disable Logflare in local dev (not needed)
+enabled = false

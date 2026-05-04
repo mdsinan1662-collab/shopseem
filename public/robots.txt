@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/callback
+Disallow: /checkout/
+
+Sitemap: https://shopsee.me/sitemap.xml
